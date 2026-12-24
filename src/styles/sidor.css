@@ -1,0 +1,118 @@
+/* Hem */
+.hero { position: relative; overflow: hidden; display: grid; align-items: center; min-height: min(860px, calc(100svh - 76px - 116px)); background: linear-gradient(115deg, var(--natt) 35%, var(--skog)); }
+.hero-text { position: relative; z-index: 2; padding-block: 56px; }
+.hero h1 { font-size: clamp(5rem, 11.8vw, 12rem); line-height: .88; font-weight: 900; }
+.hero h1 em { display: block; color: #fff; filter: drop-shadow(0 0 8px var(--cerise)) drop-shadow(0 0 34px var(--cerise)); }
+.hero h1 span { position: relative; z-index: 1; display: block; }
+.hero-ingress { max-width: 44ch; margin: 28px 0 32px; font-size: 1.2rem; }
+.oppet { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-weight: 700; color: var(--gron-ljus); }
+.oppet i { width: 12px; height: 12px; border-radius: 50%; background: var(--gron-ljus); box-shadow: 0 0 16px var(--gron-ljus); animation: blink 2s ease-in-out infinite alternate; } @keyframes blink { to { opacity: .4; } }
+.hero-skivor { position: absolute; inset: 0; }
+.hero-skivor .skiva { position: absolute; max-width: none; border-radius: 50%; }
+.hero-skivor .skiva:first-child { width: min(34vw, 540px); right: min(28vw, 480px); top: -24%; opacity: .6; }
+.hero-skivor .skiva:last-child { width: min(62vw, 960px); right: max(-22vw, -330px); top: 50%; translate: 0 -46%; box-shadow: 0 0 140px #d4368477, -30px 30px 90px #000c; }
+.hero-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+.hero-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #06170ff2 10%, #06170fa0 50%, #06170f22); }
+.hero:not(.hero-foto)::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #06170ff5 22%, #06170f99 50%, transparent 68%); }
+.hero-galler { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.hero-galler i { position: relative; border-right: 1px solid #ffffff1c; } .hero-galler i::after { content: ''; position: absolute; right: -3px; top: 24%; width: 5px; height: 5px; background: #fff; } .hero-galler i:nth-child(even)::after { top: 76%; }
+@media (min-width: 761px) { .hero-ingress { max-width: min(44ch, 50vw); } }
+@media (max-width: 760px) {
+  .hero { align-items: end; min-height: calc(100svh - 68px); }
+  .hero h1 { font-size: clamp(4.4rem, 24vw, 9rem); }
+  .hero-skivor .skiva:last-child { width: 92vw; right: -36vw; top: -13%; translate: none; } .hero-skivor .skiva:first-child { width: 56vw; right: 58vw; top: -7%; }
+  .hero:not(.hero-foto)::after, .hero-foto::after { background: linear-gradient(transparent 12%, #06170fe6 40%, var(--natt) 70%); }
+}
+
+.trappa { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ruta { display: flex; flex-direction: column; justify-content: space-between; min-height: 280px; padding: 24px; background: var(--yta); box-shadow: inset 0 0 0 1px var(--linje); }
+.ruta > span { align-self: end; font-weight: 600; } .ruta b { font: 900 clamp(5rem, 10vw, 9rem)/.85 var(--rubrik); } .ruta small { font-size: 1.6rem; }
+.ruta-cerise { background: var(--cerise); }
+.t1 { grid-column: 1 / 3; } .t-text { grid-column: 3 / 7; padding: 0 0 32px 40px; } .t-text .rubrik { margin: 0; }
+.t2 { grid-column: 2 / 4; } .t3 { grid-column: 4 / 6; } .t4 { grid-column: 3 / 5; }
+.t-lank { grid-column: 5 / 7; padding: 32px 0 0 32px; display: grid; gap: 18px; align-content: start; justify-items: start; color: var(--dis); }
+.t-lank .knapp { color: #fff; }
+@media (max-width: 860px) {
+  .trappa { grid-template-columns: 1fr 1fr; } .trappa > * { grid-column: auto; } .t-text { grid-column: 1 / -1; grid-row: 1; padding: 0 0 32px; } .t-lank { grid-column: 1 / -1; padding: 28px 0 0; }
+  .ruta { min-height: 190px; padding: 18px; } .ruta b { font-size: clamp(3.8rem, 19vw, 8rem); } .ruta small { display: block; font-size: 1.2rem; line-height: 1.3; }
+}
+.app-sektion { position: relative; overflow: hidden; } .app-sektion .delad { position: relative; align-items: center; }
+.app-lista { display: grid; gap: 8px; font-size: 1.1rem; } .app-lista li { color: var(--dis); } .app-lista b { color: #fff; }
+
+/* Gymmet */
+.lokal { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(28px, 4vw, 52px); }
+.lokal:nth-child(even) .bild { order: 2; } .lokal:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.lokal .bild { aspect-ratio: 16 / 10; } .lokal > div:last-child { display: grid; gap: 18px; justify-items: start; } .lokal p { color: var(--dis); font-size: 1.1rem; }
+.lokal + .lokal { border-top: 1px solid var(--linje); }
+@media (max-width: 760px) { .lokal, .lokal:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .lokal:nth-child(even) .bild { order: 0; } }
+
+/* Pass och tränare */
+.schema { display: grid; gap: 14px; } .schema .passdag { margin: 14px 0 0; font-size: 2.4rem; } .schema .passrad { background: var(--yta); } .schema .passrad.bokad { background: linear-gradient(90deg, #0b5a1b, var(--yta)); }
+.tranarlista { display: grid; gap: 20px; padding-bottom: clamp(56px, 8vw, 110px); }
+.tranare { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--yta); }
+.tranare:nth-child(even) .bild { order: 2; } .tranare:nth-child(even) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.tranare .bild { aspect-ratio: auto; min-height: 420px; } .tranare > div:last-child { display: grid; gap: 16px; align-content: center; justify-items: start; padding: clamp(26px, 5vw, 72px); }
+.tranare-roll { color: var(--gron-ljus); font-weight: 700; font-size: 1.15rem; margin-top: -8px; }
+.ptbokning, .reg-galler { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.ptbokning > div { display: grid; gap: 12px; } .ptbokning h3:not(:first-child) { margin-top: 18px; }
+.sammanfattning { display: grid; gap: 20px; padding: 28px; background: var(--natt); box-shadow: 0 0 60px -14px #d4368499; } .sammanfattning h3 { font-size: 2.1rem; }
+.kvitto { display: grid; gap: 20px; padding: clamp(28px, 5vw, 64px); background: #0b5a1b; box-shadow: 0 0 90px -10px #09ad09aa; font-size: 1.15rem; animation: upp .5s var(--mjuk); } .kvitto h3 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+@media (max-width: 860px) { .ptbokning, .reg-galler { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 680px) { .tranare, .tranare:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .tranare:nth-child(even) .bild { order: 0; } .tranare .bild { min-height: 320px; } }
+
+/* Medlemskap och registrering */
+.tabell { overflow-x: auto; } table { width: 100%; border-collapse: collapse; } th, td { padding: 18px 16px; text-align: left; border-bottom: 1px solid var(--linje); } thead th { font: 850 1.9rem/1 var(--rubrik); text-transform: uppercase; } tbody th { font-weight: 600; } td { color: var(--dis); } .vald { background: var(--skog); color: #fff; }
+@media (max-width: 640px) {
+  /* Radens namn får en egen rad, så att texten kan vara lika stor som på dator */
+  tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linje); }
+  th, td { padding: 10px 8px; border: 0; font-size: .96rem; line-height: 1.35; } thead td { display: none; } thead th { font-size: 1.4rem; }
+  tbody th { grid-column: 1 / -1; padding: 14px 8px 2px; }
+}
+details { border-bottom: 1px solid var(--linje); } summary { display: flex; justify-content: space-between; gap: 20px; list-style: none; padding: 20px 0; font-weight: 700; font-size: 1.15rem; cursor: pointer; } summary:hover { color: var(--cerise-ljus); } details p { padding-bottom: 22px; color: var(--dis); }
+.registrera { display: grid; gap: 32px; padding-bottom: clamp(64px, 9vw, 120px); scroll-margin-top: 100px; }
+.steg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .steg li { padding-top: 12px; border-top: 6px solid #ffffff2b; color: var(--dis); font-weight: 600; } .steg .gjort { border-color: var(--gron); } .steg [aria-current] { border-color: var(--cerise); color: #fff; box-shadow: 0 -10px 26px -8px var(--cerise); }
+@media (max-width: 480px) { .steg li { min-height: 42px; font-size: 0; white-space: nowrap; } .steg [aria-current] { font-size: 1rem; } }
+.reg-galler form { display: grid; gap: 22px; } .stort-pris b { font: 900 4.6rem/.9 var(--rubrik); }
+.val { display: grid; gap: 12px; } .val label { display: grid; padding: 18px 22px; background: var(--yta); cursor: pointer; } .val label:has(:checked) { background: var(--skog); } .val span { color: var(--dis); }
+
+/* Logga in */
+.inlogg { position: relative; overflow: hidden; display: grid; align-items: center; min-height: calc(100svh - 76px); padding-block: 48px; }
+.inlogg-galler { position: relative; display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 6vw; align-items: center; }
+.inlogg-kort { z-index: 1; display: grid; gap: 22px; padding: clamp(24px, 4vw, 44px); background: var(--yta); } .inlogg-kort.neon::after { opacity: 1; } .inlogg h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); } .inlogg h1 em { display: block; }
+.inlogg-galler > .skiva { width: 125%; max-width: none; } .inlogg-galler > .skiva { transition: transform .8s var(--mjuk); } .laddar .inlogg-galler > .skiva { transform: rotate(200deg); }
+.demo-val { padding: 16px; background: #ffffff0d; } .demo-val legend { float: left; width: 100%; margin-bottom: 12px; font-size: .95rem; color: var(--dis); } .demo-val .filter { clear: both; }
+@media (max-width: 860px) { .inlogg-galler { grid-template-columns: minmax(0, 1fr); } .inlogg-galler > .skiva { display: none; } }
+
+/* Mina sidor */
+.minasidor { position: relative; overflow: hidden; padding-block: clamp(32px, 5vw, 64px) clamp(64px, 8vw, 110px); } .minasidor .mitt { position: relative; }
+.ms-topp { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 32px; } .ms-topp h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); }
+.ms-galler { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.panel { padding: clamp(22px, 3vw, 36px); background: var(--yta); } .panel h2 { font-size: 2.3rem; } .panel > p { color: var(--dis); margin-top: 6px; }
+.ms-las { grid-column: span 5; display: grid; place-items: center; padding-block: 48px; background: var(--skog); } .ms-bokningar { grid-column: span 7; display: flex; flex-direction: column; gap: 18px; } .ms-bokningar .knappar { margin-top: auto; }
+.ms-bokningar li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--linje); } .ms-bokningar li > span:nth-child(2) { display: grid; line-height: 1.4; color: var(--dis); } .ms-bokningar li > span > b { color: #fff; font-size: 1.15rem; }
+.ms-datum { display: grid; justify-items: center; padding: 8px; background: var(--cerise); line-height: 1.1; } .ms-datum b { font: 850 1.9rem/1 var(--rubrik); }
+.ms-plan { grid-column: span 5; } .ms-plan dl { margin: 22px 0; } .ms-plan dl div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--linje); } .ms-plan dd { font: 850 1.7rem/1 var(--rubrik); text-transform: uppercase; color: var(--gron-ljus); text-align: right; } .ms-plan a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cerise-ljus); font-weight: 600; }
+.ms-folk { grid-column: span 7; } .staplar { display: flex; align-items: end; gap: 4px; height: 150px; margin-top: 24px; border-bottom: 1px solid var(--linje); } .staplar i { flex: 1; background: #2f6b40; transition: background .2s; } .staplar i:hover { background: var(--gron-ljus); } .staplar .nu { background: var(--cerise-ljus); box-shadow: 0 0 26px var(--cerise); }
+.staplar-tid { display: flex; justify-content: space-between; margin-top: 8px; color: var(--dis); font-size: .9rem; }
+@media (max-width: 900px) { .ms-galler > * { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .ms-bokningar li { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 14px; } .ms-bokningar li .textknapp { grid-column: 2; } }
+
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font: 850 2rem/.8 var(--rubrik); color: var(--cerise-ljus); transition: transform .3s var(--mjuk); }
+[open] > summary::after { transform: rotate(45deg); }
+
+/* Heron rullar in: skivorna från höger, texten lyfts */
+.hero-skivor .skiva { animation: rullain 1.5s var(--mjuk) backwards; }
+.hero-skivor .skiva:first-child { animation-delay: .12s; }
+@keyframes rullain { from { transform: translateX(75vw) rotate(1turn); } }
+.hero-text > * { animation: lyft .8s var(--mjuk) backwards; }
+.hero-text > :nth-child(2) { animation-delay: .1s; } .hero-text > :nth-child(3) { animation-delay: .2s; } .hero-text > :nth-child(4) { animation-delay: .3s; }
+@keyframes lyft { from { transform: translateY(50px); opacity: 0; } }
+
+/* Lätt rörelse vid scroll, bara där webbläsaren klarar det. Innehållet är alltid synligt. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kortrad > *, .ruta { animation: glid linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes glid { from { translate: 0 60px; } }
+  }
+}

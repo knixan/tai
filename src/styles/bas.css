@@ -1,0 +1,59 @@
+/* Färgerna från paletten, plus mörkare och ljusare steg av samma toner */
+:root {
+  color-scheme: dark;
+  --cerise: #d43684;
+  --cerise-mork: #b3246a;
+  --cerise-ljus: #ff62ad;   /* text och neon på mörk botten */
+  --gron: #09ad09;
+  --gron-ljus: #3ddc4a;     /* statustext på mörk botten */
+  --skog: #0a3718;
+  --natt: #06170f;
+  --yta: #0a2215;
+  --gra: #696d62;
+  --dis: #b4beb1;           /* sekundär text på mörk botten */
+  --linje: #ffffff24;
+  --rubrik: 'Big Shoulders Display Variable', 'Arial Narrow', Impact, sans-serif;
+  --text: 'Figtree Variable', system-ui, sans-serif;
+  --mjuk: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 90px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--natt); color: #fff; font: 17px/1.55 var(--text); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+p a { color: var(--cerise-ljus); font-weight: 600; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gron-ljus); outline-offset: 3px; }
+[tabindex='-1']:focus { outline: 0; }
+::selection { background: var(--cerise); color: #fff; }
+
+h1, h2, h3 { font-family: var(--rubrik); font-weight: 850; text-transform: uppercase; line-height: 1.18; text-wrap: balance; }
+h1 { font-size: clamp(3.2rem, 9vw, 7rem); }
+h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h3 { font-size: 1.75rem; }
+em { font-style: normal; color: var(--cerise-ljus); }
+
+.mitt { width: min(1280px, 100% - 2 * clamp(18px, 4vw, 48px)); margin-inline: auto; }
+.sektion { padding-block: clamp(60px, 8vw, 112px); }
+.band-gron { background: var(--skog); }
+.delad { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hoppa { position: fixed; z-index: 100; top: -80px; left: 16px; background: #fff; color: var(--skog); padding: 12px 20px; font-weight: 700; }
+.hoppa:focus { top: 12px; }
+.finstilt { color: var(--dis); font-size: .94rem; }
+
+/* Neonbubblor: rena gradienter som bara ändrar storlek och opacitet */
+.glod { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask: linear-gradient(#000 45%, transparent); }
+.glod i { position: absolute; width: min(900px, 120vw); aspect-ratio: 1; border-radius: 50%; animation: pulsera 7s ease-in-out infinite alternate; }
+.glod i:first-child { right: -8%; top: -25%; background: radial-gradient(closest-side, #d43684cc, #d4368466 40%, #d436841f 70%, transparent); }
+.glod i:last-child { left: -22%; bottom: -35%; background: radial-gradient(closest-side, #09ad0966, #09ad0922 50%, transparent); animation-duration: 9s; animation-delay: -4s; }
+@keyframes pulsera { from { transform: scale(.82); opacity: .55; } to { transform: scale(1.12); opacity: 1; } }
+
+@media (max-width: 860px) { .delad { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
